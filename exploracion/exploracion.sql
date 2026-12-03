@@ -1,4 +1,11 @@
 -- Este archivo sirve como ejemplo para la exploración de datos en SQL. Contiene consultas básicas para obtener información de una base de datos.
+-- Consulta para obtener los primeros 10 registros de la tabla 'hechos'
 SELECT * FROM hechos LIMIT 10;
+-- Consulta para obtener los primeros 10 registros de la tabla 'paises'
 SELECT * FROM paises LIMIT 10;
+-- Consulta para obtener los primeros 10 registros de la tabla 'indicadores'
 SELECT * FROM indicadores LIMIT 10;
+-- Averiguar el significado de es_agregado en la tabla  'paises'
+SELECT nombre, es_agregado FROM paises WHERE es_agregado = True;
+-- Consulta anios para obtener los primeros 10 registros de la tabla 'anios'
+SELECT * FROM anios LIMIT 10;

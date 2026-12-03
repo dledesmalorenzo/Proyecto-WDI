@@ -9,3 +9,5 @@ SELECT * FROM indicadores LIMIT 10;
 SELECT nombre, es_agregado FROM paises WHERE es_agregado = True;
 -- Consulta anios para obtener los primeros 10 registros de la tabla 'anios'
 SELECT * FROM anios LIMIT 10;
+-- Consulto cuantos países no son agregados
+SELECT COUNT(*) FROM paises WHERE es_agregado = false;

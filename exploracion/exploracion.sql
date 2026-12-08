@@ -19,3 +19,7 @@ SELECT * FROM v_ultimo_dato LIMIT 10;
 SELECT nombre, tema FROM indicadores WHERE tema = 'Salud';
 -- Buscar el nombre exacto del indicador de líneas de móvil
 SELECT nombre FROM indicadores WHERE nombre LIKE '%móvil%';
+-- Países con más líneas de móvil que habitantes
+SELECT pais, anio, valor FROM v_ultimo_dato WHERE indicador = 'Líneas de móvil' AND valor > 100 ORDER BY valor DESC;
+-- Consultar los datos de Fiyi para el indicador de líneas de móvil
+SELECT * FROM hechos WHERE iso3 = 'FJI' AND codigo_indicador = 'IT.CEL.SETS.P2' ORDER BY anio DESC;

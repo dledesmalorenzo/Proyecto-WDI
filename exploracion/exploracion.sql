@@ -38,3 +38,5 @@ SELECT pais, anio, valor FROM v_ultimo_dato WHERE indicador = 'Líneas de móvil
 SELECT iso3 FROM paises WHERE nombre LIKE '%Hong Kong%';
 -- PENDIENTE: esta consulta da error porque indicadores no tiene columna iso3; el historial de Hong Kong está en hechos
 SELECT codigo_indicador FROM indicadores WHERE iso3 = 'HKG';
+-- Consultar los datos de Hong Kong para el indicador de líneas de móvil
+SELECT * FROM hechos WHERE iso3 = 'HKG' AND codigo_indicador = 'IT.CEL.SETS.P2' ORDER BY anio DESC;

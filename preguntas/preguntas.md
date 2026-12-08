@@ -1,33 +1,36 @@
 # Preguntas del proyecto
 
-## Borrador
+## Preguntas elegidas
 
-1. **¿En las capitales con más gente hay mayor calidad de vida?**
-   - Problema: la base no tiene población de ciudades.
-   - Por decidir: sustituir "capitales con más gente" por un indicador del tema Población (población total o % urbana) y elegir qué indicador mide la calidad de vida.
+1. **¿Quién vive mucho siendo pobre?**
+   - Países con esperanza de vida alta y PIB per cápita bajo: las excepciones.
+   - Por decidir: qué PIB usar (dólares corrientes o PPA) y qué umbrales para "mucho" y "pobre".
+   - Cuidado: no afirmar causas (correlación no es causa); mirar el año de cada dato.
 
-2. **¿En las capitales más al sur del mundo hay mayor calidad de vida?**
-   - Viable: `paises` tiene la latitud de cada capital.
-   - Por decidir: qué indicador(es) miden la calidad de vida.
-   - Cuidado: la latitud no explica nada por sí sola; hay que decir qué no se puede concluir.
+2. **¿Qué país ha mejorado más desde el año 2000?**
+   - Por decidir: indicador (mortalidad infantil o esperanza de vida) y si se acota a una región.
+   - Cuidado: no todos los países tienen dato en 2000; fijarse en los años disponibles.
 
-3. **¿Qué continente tiene peor y mayor calidad de vida?**
-   - Viable: `paises` tiene `region` (regiones del Banco Mundial, no continentes exactos).
-   - Por decidir: qué indicador(es) miden la calidad de vida y qué año usar.
-   - Cuidado: excluir agregados (`es_agregado = false`) y avisar de que región ≠ continente.
+3. **¿Los países que más envejecen son los que menos hijos tienen?**
+   - Indicadores: población de 65 años o más (% del total) y tasa de fecundidad (hijos por mujer).
+   - Cuidado: correlación no es causa; excluir agregados.
 
-4. **¿En qué décadas ha habido mayor calidad de vida?**
-   - Viable: `anios` tiene la columna `decada`.
-   - Por decidir: qué indicadores usar; muchos empiezan en 1990 o 2000, así que limitan las décadas comparables.
-   - Cuidado: decidir si se usa la media de países o el agregado «Mundo», y decirlo.
+4. **¿Vivir en ciudades hace que uses más internet?**
+   - Indicadores: población urbana (% del total) y usuarios de internet (% de la población).
+   - Cuidado: correlación no es causa; mirar el año de cada dato.
 
-5. **¿Qué países viven más y qué tienen en común?**
-   - Viable: esperanza de vida en `v_ultimo_dato` (indicador 'Esperanza de vida'), ordenada de mayor a menor.
-   - Por decidir: qué indicadores comparar con la esperanza de vida para ver qué tienen en común.
-   - Cuidado: mirar el año de cada dato y no afirmar causas (correlación no es causa).
+5. **¿Los países ricos tienen más bosques o menos?**
+   - Indicadores: superficie forestal (% del territorio) y PIB per cápita.
+   - Cuidado: la superficie forestal empieza en 1990; excluir agregados.
 
-## Pendiente de decidir (común a las preguntas)
-- Indicador(es) de "calidad de vida": uno por tema (salud, economía, medio ambiente, energía, educación) y mostrarlos por separado, sin sumar unidades distintas.
+**Extra (bonus, si da tiempo):** **¿Hay países con más líneas de móvil que habitantes?**
+   - Indicador: líneas de móvil (por 100 habitantes); un valor por encima de 100 significa más líneas que personas.
+   - Por decidir: qué año usar y si se cruza con el uso de internet.
+   - Cuidado: una persona puede tener varias líneas; no equivale a "más gente con móvil".
 
-## Ideas por comprobar
-- **¿Cuál es la tasa de vacunación?** No aparece en el catálogo del PDF. Por comprobar buscando "vacun" en `indicadores.nombre` (con LIKE). Alternativa: mortalidad infantil o de menores de 5 años.
+## Ideas descartadas o por comprobar
+- ¿Viven más años los países cuya capital está más al sur? (latitud de la capital en `paises`).
+- ¿Qué región tiene la mayor mortalidad infantil? (`region`, que no es continente exacto).
+- ¿En qué década creció más la esperanza de vida? (`decada` en `anios`).
+- ¿Cuál es la tasa de vacunación? No está en el catálogo del PDF; por comprobar con LIKE '%vacun%'.
+- ¿En las capitales con más gente hay mayor calidad de vida? Descartada: no hay población de ciudades.

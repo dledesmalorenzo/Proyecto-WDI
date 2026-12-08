@@ -13,7 +13,9 @@ SELECT * FROM anios LIMIT 10;
 SELECT COUNT(*) FROM paises WHERE es_agregado = false;
 -- Consulta de cuántos indicadores hay por tema
 SELECT tema, COUNT(*) AS cuantos FROM indicadores GROUP BY tema ORDER BY cuantos DESC;
---
+-- Ver las 10 primeras filas de la vista v_ultimo_dato
 SELECT * FROM v_ultimo_dato LIMIT 10;
-
+-- Ver los nombres y el tema de los indicadores del tema Salud
 SELECT nombre, tema FROM indicadores WHERE tema = 'Salud';
+-- Buscar el nombre exacto del indicador de líneas de móvil
+SELECT nombre FROM indicadores WHERE nombre LIKE '%móvil%';

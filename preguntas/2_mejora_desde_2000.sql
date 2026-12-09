@@ -1,5 +1,10 @@
 -- PREGUNTA 2: ¿Qué país ha ganado más años de esperanza de vida entre 2000 y 2022?
 -- Indicador: esperanza de vida (años). Mejora = valor de 2022 menos valor de 2000.
+
+-- COMPROBACIÓN: ¿el valor de 2000 de los tres primeros es normal, o 2000 fue un año anormalmente bajo? (puede matizar la respuesta)
+SELECT pais, anio, esperanza_vida FROM v_paises_anio WHERE pais IN ('Malawi', 'Rwanda', 'Zambia') AND anio >= 1995 ORDER BY pais, anio;
+
+-- CONSULTA FINAL
 -- Se junta la vista v_paises_anio consigo misma (a = año 2000, b = año 2022) por el nombre del país.
 -- Se descartan los países sin dato en alguno de los dos años (IS NOT NULL), porque con NULL el orden saldría mal.
 -- Se usa 2022 y no el último año para que la comparación sea con el mismo año que la pregunta 1.

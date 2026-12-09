@@ -1,32 +1,39 @@
 # Preguntas del proyecto
 
+Cada pregunta tiene su archivo `.sql` con este orden: cabecera, verificaciones, comprobaciones, consulta final y respuesta.
+
 ## Preguntas elegidas
 
-1. **¿Se puede vivir mucho siendo pobre?**
+1. **¿Se puede vivir mucho siendo pobre?** (`1_vive_mucho_siendo_pobre.sql`)
    - Países con esperanza de vida alta y PIB per cápita bajo: las excepciones.
-   - Por decidir: qué PIB usar (dólares corrientes o PPA) y qué umbrales para "mucho" y "pobre".
-   - Cuidado: no afirmar causas (correlación no es causa); mirar el año de cada dato.
+   - Decidido: año 2022, PIB en dólares corrientes (vista `v_paises_anio`), "mucho" = 75 años o más y "pobre" = menos de 6.000 US$.
+   - Estado: respuesta escrita; comprobaciones por ejecutar (Líbano, Kosovo y Sri Lanka; el mínimo de 18,8 años).
+   - Cuidado: no afirmar causas; un solo año.
 
-2. **¿Qué país ha ganado más años de esperanza de vida entre 2000 y 2022?**
-   - Por decidir: indicador (mortalidad infantil o esperanza de vida) y si se acota a una región.
-   - Cuidado: no todos los países tienen dato en 2000; fijarse en los años disponibles.
+2. **¿Qué país ha ganado más años de esperanza de vida entre 2000 y 2022?** (`2_mejora_desde_2000.sql`)
+   - Decidido: indicador esperanza de vida, todos los países, comparando 2000 y 2022.
+   - Estado: respuesta escrita; comprobación por ejecutar (historial de Malawi, Rwanda y Zambia).
+   - Revisar: la consulta une la vista consigo misma (`JOIN` + alias, pero con la misma tabla); preguntar si vale.
+   - Cuidado: se miden años ganados, así que salen arriba los que partían de muy abajo.
 
-3. **¿Los países que más envejecen son los que menos hijos tienen?**
-   - Indicadores: población de 65 años o más (% del total) y tasa de fecundidad (hijos por mujer).
-   - Cuidado: correlación no es causa; excluir agregados.
+3. **¿Los países que más envejecen son los que menos hijos tienen?** (`3_envejecimiento_fecundidad.sql`)
+   - Indicadores: población de 65 años o más (% del total) y tasa de fecundidad (hijos por mujer), año 2022.
+   - Estado: rehecha paso a paso sin `CORR` (JOIN de `hechos` consigo misma + `AVG`); consultas por ejecutar, respuesta pendiente.
+   - Cuidado: correlación no es causa; la excepción de Mónaco.
 
-4. **¿Vivir en ciudades hace que uses más internet?**
-   - Indicadores: población urbana (% del total) y usuarios de internet (% de la población).
-   - Cuidado: correlación no es causa; mirar el año de cada dato.
+4. **¿Vivir en ciudades hace que uses más internet?** (`4_urbanizacion_internet.sql`)
+   - Indicadores: población urbana (% del total) y usuarios de internet (% de la población), año 2022.
+   - Estado: rehecha paso a paso sin `CORR` (JOIN de `hechos` consigo misma + `AVG`); consultas por ejecutar, respuesta pendiente.
+   - Cuidado: los más urbanos son territorios pequeños; correlación no es causa.
 
-5. **¿Los países ricos tienen más bosques o menos?**
-   - Indicadores: superficie forestal (% del territorio) y PIB per cápita.
-   - Cuidado: la superficie forestal empieza en 1990; excluir agregados.
+5. **¿Los países ricos tienen más bosques o menos?** (`5_ricos_y_bosques.sql`)
+   - Indicador: superficie forestal (% del territorio); la riqueza, con el grupo de ingresos de `paises`. Año 2022.
+   - Estado: queda la media de bosque por grupo de ingresos (`JOIN`, `AVG`, `GROUP BY`); quitada la correlación (`CORR`).
+   - Cuidado: la media simple no pesa el tamaño de cada país.
 
-**Extra (bonus, si da tiempo):** **¿Hay países con más líneas de móvil que habitantes?**
+**Extra (bonus):** **¿Hay países con más líneas de móvil que habitantes?** (`extra_lineas_movil.sql`)
    - Indicador: líneas de móvil (por 100 habitantes); un valor por encima de 100 significa más líneas que personas.
-   - Por decidir: qué año usar y si se cruza con el uso de internet.
-   - Cuidado: una persona puede tener varias líneas; no equivale a "más gente con móvil".
+   - Estado: terminada; Fiji excluido por un salto sospechoso en 2023 y 2024, Hong Kong se queda.
 
 ## Ideas descartadas o por comprobar
 - ¿Viven más años los países cuya capital está más al sur? (latitud de la capital en `paises`).

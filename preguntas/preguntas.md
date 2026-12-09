@@ -2,7 +2,7 @@
 
 ## Preguntas elegidas
 
-1. **¿Quién vive mucho siendo pobre?**
+1. **¿Se puede vivir mucho siendo pobre?**
    - Países con esperanza de vida alta y PIB per cápita bajo: las excepciones.
    - Por decidir: qué PIB usar (dólares corrientes o PPA) y qué umbrales para "mucho" y "pobre".
    - Cuidado: no afirmar causas (correlación no es causa); mirar el año de cada dato.

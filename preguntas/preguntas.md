@@ -7,7 +7,7 @@
    - Por decidir: qué PIB usar (dólares corrientes o PPA) y qué umbrales para "mucho" y "pobre".
    - Cuidado: no afirmar causas (correlación no es causa); mirar el año de cada dato.
 
-2. **¿Qué país ha mejorado más desde el año 2000?**
+2. **¿Qué país ha ganado más años de esperanza de vida entre 2000 y 2022?**
    - Por decidir: indicador (mortalidad infantil o esperanza de vida) y si se acota a una región.
    - Cuidado: no todos los países tienen dato en 2000; fijarse en los años disponibles.
 

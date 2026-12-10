@@ -18,12 +18,12 @@ Cada pregunta tiene su archivo `.sql` con este orden: cabecera, verificaciones, 
 
 3. **¿Los países que más envejecen son los que menos hijos tienen?** (`3_envejecimiento_fecundidad.sql`)
    - Indicadores: población de 65 años o más (% del total) y tasa de fecundidad (hijos por mujer), año 2022.
-   - Estado: rehecha paso a paso sin `CORR` (JOIN de `hechos` consigo misma + `AVG`); consultas por ejecutar, respuesta pendiente.
+   - Estado: rehecha paso a paso sin `CORR` (JOIN de `hechos` consigo misma + `AVG`); respuesta escrita con datos reales (2022).
    - Cuidado: correlación no es causa; la excepción de Mónaco.
 
 4. **¿Vivir en ciudades hace que uses más internet?** (`4_urbanizacion_internet.sql`)
    - Indicadores: población urbana (% del total) y usuarios de internet (% de la población), año 2022.
-   - Estado: rehecha paso a paso sin `CORR` (JOIN de `hechos` consigo misma + `AVG`); consultas por ejecutar, respuesta pendiente.
+   - Estado: rehecha paso a paso sin `CORR` (JOIN de `hechos` consigo misma + `AVG`); respuesta escrita con datos reales (2022).
    - Cuidado: los más urbanos son territorios pequeños; correlación no es causa.
 
 5. **¿Los países ricos tienen más bosques o menos?** (`5_ricos_y_bosques.sql`)

@@ -13,7 +13,7 @@ SELECT iso3, anio, valor FROM hechos WHERE codigo_indicador = 'SP.URB.TOTL.IN.ZS
 SELECT iso3, anio, valor FROM hechos WHERE codigo_indicador = 'IT.NET.USER.ZS' AND anio = 2022 ORDER BY valor DESC LIMIT 5;
 -- Paso 3: uno los dos indicadores (JOIN de hechos consigo misma, por país y año), pongo el nombre del país
 -- (JOIN con paises) y quito los agregados. Veo los 10 con más % de población urbana.
-SELECT p.nombre, a.valor AS pct_urbana, b.valor AS pct_internet FROM hechos a JOIN hechos b ON a.iso3 = b.iso3 AND a.anio = b.anio JOIN paises p ON p.iso3 = a.iso3 WHERE a.codigo_indicador = 'SP.URB.TOTL.IN.ZS' AND b.codigo_indicador = 'IT.NET.USER.ZS' AND a.anio = 2022 AND p.es_agregado = false ORDER BY a.valor;
+SELECT p.nombre, a.valor AS pct_urbana, b.valor AS pct_internet FROM hechos a JOIN hechos b ON a.iso3 = b.iso3 AND a.anio = b.anio JOIN paises p ON p.iso3 = a.iso3 WHERE a.codigo_indicador = 'SP.URB.TOTL.IN.ZS' AND b.codigo_indicador = 'IT.NET.USER.ZS' AND a.anio = 2022 AND p.es_agregado = false ORDER BY a.valor DESC LIMIT 10;
 -- Paso 4: lo mismo, pero con los 10 que tienen menos % de población urbana.
 SELECT p.nombre, a.valor AS pct_urbana, b.valor AS pct_internet FROM hechos a JOIN hechos b ON a.iso3 = b.iso3 AND a.anio = b.anio JOIN paises p ON p.iso3 = a.iso3 WHERE a.codigo_indicador = 'SP.URB.TOTL.IN.ZS' AND b.codigo_indicador = 'IT.NET.USER.ZS' AND a.anio = 2022 AND p.es_agregado = false ORDER BY a.valor ASC LIMIT 10;
 
@@ -24,6 +24,9 @@ SELECT AVG(b.valor) AS media_pct_internet, COUNT(*) AS paises FROM hechos a JOIN
 -- Final B: calculo la media de % que usa internet en los países con un 30 % o menos de población urbana, y
 -- cuántos son.
 SELECT AVG(b.valor) AS media_pct_internet, COUNT(*) AS paises FROM hechos a JOIN hechos b ON a.iso3 = b.iso3 AND a.anio = b.anio JOIN paises p ON p.iso3 = a.iso3 WHERE a.codigo_indicador = 'SP.URB.TOTL.IN.ZS' AND b.codigo_indicador = 'IT.NET.USER.ZS' AND a.anio = 2022 AND p.es_agregado = false AND a.valor <= 30;
+
+-- Para el gráfico de Power BI: saco todos los países con su región, sin límite (deben salir 182 filas).
+SELECT p.nombre, p.region, a.valor AS pct_urbana, b.valor AS pct_internet FROM hechos a JOIN hechos b ON a.iso3 = b.iso3 AND a.anio = b.anio JOIN paises p ON p.iso3 = a.iso3 WHERE a.codigo_indicador = 'SP.URB.TOTL.IN.ZS' AND b.codigo_indicador = 'IT.NET.USER.ZS' AND a.anio = 2022 AND p.es_agregado = false ORDER BY p.nombre;
 
 -- Respuesta: Sí. En 2022, los 45 países con un 80 % o más de población urbana tienen una media del 91,6 %
 -- de usuarios de internet, frente al 38,0 % de los 20 países con un 30 % o menos. Me llama la atención lo

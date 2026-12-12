@@ -1,4 +1,4 @@
--- Pregunta 4: ¿Los países con más población urbana tienen más usuarios de internet? (año 2022)
+-- Pregunta 3: ¿Los países con más población urbana tienen más usuarios de internet? (año 2022)
 -- Uso dos indicadores de la tabla hechos, por código: SP.URB.TOTL.IN.ZS (% de población urbana) e
 -- IT.NET.USER.ZS (% de población que usa internet).
 

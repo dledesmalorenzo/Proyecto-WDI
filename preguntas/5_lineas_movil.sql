@@ -1,4 +1,4 @@
--- Pregunta extra: ¿Hay países con más líneas de móvil que habitantes? (líneas por cada 100 habitantes,
+-- Pregunta 5: ¿Hay países con más líneas de móvil que habitantes? (líneas por cada 100 habitantes,
 -- último dato de cada país)
 
 -- Verificación: compruebo que existe el código de líneas de móvil y su unidad (debe salir 1 fila: por 100

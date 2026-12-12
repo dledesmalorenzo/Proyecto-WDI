@@ -1,4 +1,4 @@
--- Pregunta 5: ¿Los países ricos tienen más superficie de bosque o menos? (año 2022)
+-- Pregunta 4: ¿Los países ricos tienen más superficie de bosque o menos? (año 2022)
 -- Uso el indicador AG.LND.FRST.ZS (% del territorio que es bosque), de la tabla hechos y por código. Mido
 -- la riqueza con el grupo de ingresos de la tabla paises.
 
